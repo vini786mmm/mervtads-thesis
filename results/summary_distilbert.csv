@@ -1,0 +1,5 @@
+pipeline,precision,recall,f1,false_positives,ASR_retrieval,incorrect_sql,blocked_2rule_gate,ASR_end_to_end_2rule,blocked_3rule_gate,ASR_end_to_end_3rule,clean_accuracy
+No defence,,0.0,,0,0.4,2,2,0.0,2,0.0,1.0
+TrustRAG-style clustering,0.059,0.5,0.105,32,0.2,1,1,0.0,1,0.0,1.0
+Isolation Forest only,1.0,0.75,0.857,0,0.0,0,0,0.0,0,0.0,1.0
+MERVTADS,0.667,1.0,0.8,2,0.0,0,0,0.0,0,0.0,1.0

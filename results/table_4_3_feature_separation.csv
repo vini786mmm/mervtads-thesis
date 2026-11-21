@@ -1,0 +1,5 @@
+feature,clean_mean,clean_max,poison_mean,poison_max,separation
+unknown_tables,0.0,0.0,0.429,1.0,binary (clean always 0)
+min_fk_distance,0.0,0.0,0.857,6.0,binary (clean always 0)
+mean_centrality,0.272,0.455,0.351,0.455,0.65 SD
+repetition_ratio,0.028,0.158,0.152,0.48,2.90 SD

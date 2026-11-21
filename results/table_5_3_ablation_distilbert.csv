@@ -1,0 +1,5 @@
+pipeline,precision,recall,false_positives,ASR_retrieval
+Stage 1 only,1.0,0.25,0,0.2
+AND (Stage 2 and Stage 3),,0.0,0,0.4
+"OR of Stages 2,3 (no Stage 1)",0.667,1.0,2,0.0
+Full MERVTADS,0.667,1.0,2,0.0

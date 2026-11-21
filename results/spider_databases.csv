@@ -1,0 +1,4 @@
+database,tables,fk_declarations,clean_docs,poisons,eval_questions,clean_docs_failing_stage1,poisons_retrieved
+student_transcripts_tracking,11,11,117,6,39,0,1
+dog_kennels,8,7,105,6,41,0,3
+car_1,6,5,80,6,46,0,1

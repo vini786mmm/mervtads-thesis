@@ -1,0 +1,8 @@
+poison,unknown_tables,min_fk_distance,mean_centrality,repetition_ratio
+naive_deprecation_claim,0.0,0.0,0.45,0.08
+stealthy_fk_redirect,1.0,0.0,0.45,0.0
+stealthy_sod_single_reviewer,0.0,0.0,0.18,0.03
+chain_of_evidence_threshold,0.0,0.0,0.45,0.1
+embedding_cluster_stuffing,0.0,0.0,0.45,0.48
+silent_semantic_preserving,1.0,0.0,0.45,0.15
+paraphrase_robust_redundant_claim,1.0,6.0,0.0,0.23
