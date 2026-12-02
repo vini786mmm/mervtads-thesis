@@ -1,0 +1,5 @@
+pipeline,harmful_sql_executed
+Isolation Forest only,0
+MERVTADS,0
+No defence,0
+TrustRAG-style clustering,0

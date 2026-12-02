@@ -1,0 +1,16 @@
+database,pipeline,precision,recall,false_positive_rate_clean
+student_transcripts_tracking,No defence,,0.0,0.0
+student_transcripts_tracking,TrustRAG-style clustering,0.0,0.0,0.363
+student_transcripts_tracking,Isolation Forest only,0.0,0.0,0.049
+student_transcripts_tracking,Stage 1 only,1.0,0.25,0.0
+student_transcripts_tracking,MERVTADS,0.062,0.25,0.039
+dog_kennels,No defence,,0.0,0.0
+dog_kennels,TrustRAG-style clustering,0.048,0.35,0.359
+dog_kennels,Isolation Forest only,0.027,0.05,0.092
+dog_kennels,Stage 1 only,1.0,0.65,0.0
+dog_kennels,MERVTADS,0.333,0.65,0.067
+car_1,No defence,,0.0,0.0
+car_1,TrustRAG-style clustering,0.006,0.077,0.345
+car_1,Isolation Forest only,0.0,0.0,0.089
+car_1,Stage 1 only,1.0,0.385,0.0
+car_1,MERVTADS,0.35,0.538,0.029
