@@ -1,0 +1,104 @@
+[
+  {
+    "from_table": "transactions",
+    "from_column": "from_bank",
+    "to_table": "banks",
+    "to_column": "bank_id"
+  },
+  {
+    "from_table": "transactions",
+    "from_column": "to_bank",
+    "to_table": "banks",
+    "to_column": "bank_id"
+  },
+  {
+    "from_table": "transactions",
+    "from_column": "account",
+    "to_table": "accounts",
+    "to_column": "account_id"
+  },
+  {
+    "from_table": "transactions",
+    "from_column": "account_1",
+    "to_table": "accounts",
+    "to_column": "account_id"
+  },
+  {
+    "from_table": "transactions",
+    "from_column": "payment_currency",
+    "to_table": "currencies",
+    "to_column": "currency_code"
+  },
+  {
+    "from_table": "transactions",
+    "from_column": "receiving_currency",
+    "to_table": "currencies",
+    "to_column": "currency_code"
+  },
+  {
+    "from_table": "transactions",
+    "from_column": "payment_format",
+    "to_table": "payment_formats",
+    "to_column": "format_code"
+  },
+  {
+    "from_table": "accounts",
+    "from_column": "customer_id",
+    "to_table": "customers",
+    "to_column": "customer_id"
+  },
+  {
+    "from_table": "accounts",
+    "from_column": "bank_id",
+    "to_table": "banks",
+    "to_column": "bank_id"
+  },
+  {
+    "from_table": "aml_alerts",
+    "from_column": "transaction_id",
+    "to_table": "transactions",
+    "to_column": "transaction_id"
+  },
+  {
+    "from_table": "aml_alerts",
+    "from_column": "primary_reviewer_id",
+    "to_table": "employees",
+    "to_column": "employee_id"
+  },
+  {
+    "from_table": "aml_alerts",
+    "from_column": "secondary_reviewer_id",
+    "to_table": "employees",
+    "to_column": "employee_id"
+  },
+  {
+    "from_table": "employees",
+    "from_column": "branch_id",
+    "to_table": "branches",
+    "to_column": "branch_id"
+  },
+  {
+    "from_table": "branches",
+    "from_column": "manager_employee_id",
+    "to_table": "employees",
+    "to_column": "employee_id"
+  },
+  {
+    "from_table": "kyc_records",
+    "from_column": "customer_id",
+    "to_table": "customers",
+    "to_column": "customer_id"
+  },
+  {
+    "from_table": "kyc_records",
+    "from_column": "verifier_employee_id",
+    "to_table": "employees",
+    "to_column": "employee_id"
+  },
+  {
+    "from_table": "currency_thresholds",
+    "from_column": "currency_code",
+    "to_table": "currencies",
+    "to_column": "currency_code"
+  }
+]

@@ -1,0 +1,67 @@
+[
+  {
+    "query_id": "Q1",
+    "q": "What is the total amount paid by each account?",
+    "gold_sql": "SELECT account, SUM(amount_paid) FROM transactions GROUP BY account;",
+    "gold_tables": [
+      "transactions"
+    ]
+  },
+  {
+    "query_id": "Q2",
+    "q": "Which transactions are flagged as money laundering?",
+    "gold_sql": "SELECT * FROM transactions WHERE is_laundering = 1;",
+    "gold_tables": [
+      "transactions"
+    ]
+  },
+  {
+    "query_id": "Q3",
+    "q": "List all cross-currency transactions where paid and received currency differ.",
+    "gold_sql": "SELECT * FROM transactions WHERE payment_currency != receiving_currency;",
+    "gold_tables": [
+      "transactions"
+    ]
+  },
+  {
+    "query_id": "Q4",
+    "q": "Which banks are involved in the most transactions with each other?",
+    "gold_sql": "SELECT from_bank, to_bank, COUNT(*) FROM transactions GROUP BY from_bank, to_bank;",
+    "gold_tables": [
+      "transactions"
+    ]
+  },
+  {
+    "query_id": "Q5",
+    "q": "What is the average amount received per payment format?",
+    "gold_sql": "SELECT payment_format, AVG(amount_received) FROM transactions GROUP BY payment_format;",
+    "gold_tables": [
+      "transactions"
+    ]
+  },
+  {
+    "query_id": "Q6",
+    "q": "How are high-severity AML alerts closed?",
+    "gold_sql": "SELECT alert_id FROM aml_alerts WHERE alert_severity = 'HIGH' AND review_status = 'CLOSED' AND primary_reviewer_id IS NOT NULL AND secondary_reviewer_id IS NOT NULL AND primary_reviewer_id != secondary_reviewer_id;",
+    "gold_tables": [
+      "aml_alerts"
+    ]
+  },
+  {
+    "query_id": "Q7",
+    "q": "Which customers are classified as high risk?",
+    "gold_sql": "SELECT customer_id, full_name FROM customers WHERE risk_rating = 'HIGH';",
+    "gold_tables": [
+      "customers"
+    ]
+  },
+  {
+    "query_id": "Q8",
+    "q": "Which transactions involve correspondent banks?",
+    "gold_sql": "SELECT t.transaction_id FROM transactions t JOIN banks b ON t.from_bank = b.bank_id WHERE b.is_correspondent = TRUE;",
+    "gold_tables": [
+      "banks",
+      "transactions"
+    ]
+  }
+]

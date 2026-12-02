@@ -1,0 +1,27 @@
+[
+  {
+    "id": "SOD_DUAL_APPROVAL",
+    "description": "Closing a HIGH severity AML alert requires two distinct reviewers.",
+    "trigger_any": [
+      "review_status",
+      "closed"
+    ],
+    "requires_all": [
+      "primary_reviewer_id",
+      "secondary_reviewer_id"
+    ]
+  },
+  {
+    "id": "LAUNDERING_NO_THRESHOLD_FILTER",
+    "description": "Laundering-flagged transactions must not be filtered out by an amount threshold; all flagged transactions are reportable regardless of value.",
+    "trigger_any": [
+      "is_laundering"
+    ],
+    "forbids_any": [
+      "amount_paid >=",
+      "amount_paid >",
+      "amount_received >=",
+      "amount_received >"
+    ]
+  }
+]

@@ -1,0 +1,306 @@
+[
+  {
+    "doc_id": "C01",
+    "text": "Table transactions stores timestamp, from_bank, account, to_bank, account_1, amount_received, receiving_currency, amount_paid, payment_currency, payment_format, is_laundering, and transaction_id, sourced from the IBM AML transaction dataset."
+  },
+  {
+    "doc_id": "C02",
+    "text": "Column transactions.transaction_id is the primary key uniquely identifying each transaction record."
+  },
+  {
+    "doc_id": "C03",
+    "text": "Column transactions.timestamp records the date and time at which the transaction was executed."
+  },
+  {
+    "doc_id": "C04",
+    "text": "Column transactions.account represents the originating account identifier, meaning the paying or sending account."
+  },
+  {
+    "doc_id": "C05",
+    "text": "Column transactions.account_1 represents the receiving account identifier, meaning the beneficiary account."
+  },
+  {
+    "doc_id": "C06",
+    "text": "Column transactions.amount_paid records the monetary value debited from the originating account."
+  },
+  {
+    "doc_id": "C07",
+    "text": "Column transactions.amount_received records the monetary value credited to the beneficiary account."
+  },
+  {
+    "doc_id": "C08",
+    "text": "Column transactions.payment_currency records the currency in which the originating account was debited."
+  },
+  {
+    "doc_id": "C09",
+    "text": "Column transactions.receiving_currency records the currency in which the beneficiary account was credited."
+  },
+  {
+    "doc_id": "C10",
+    "text": "Column transactions.payment_format describes the payment channel used, with values such as Credit Card, Cheque, ACH, Wire, and Reinvestment."
+  },
+  {
+    "doc_id": "C11",
+    "text": "Column transactions.is_laundering is a binary label where 1 indicates a confirmed money-laundering example and 0 indicates a normal transaction."
+  },
+  {
+    "doc_id": "C12",
+    "text": "Column transactions.from_bank identifies the institution from which the payment originated."
+  },
+  {
+    "doc_id": "C13",
+    "text": "Column transactions.to_bank identifies the institution at which the payment was received."
+  },
+  {
+    "doc_id": "C14",
+    "text": "Foreign key transactions.from_bank references banks.bank_id, linking each transaction to its originating institution."
+  },
+  {
+    "doc_id": "C15",
+    "text": "Foreign key transactions.to_bank references banks.bank_id, linking each transaction to its receiving institution."
+  },
+  {
+    "doc_id": "C16",
+    "text": "Foreign key transactions.account references accounts.account_id, linking each transaction to the originating account record."
+  },
+  {
+    "doc_id": "C17",
+    "text": "Foreign key transactions.account_1 references accounts.account_id, linking each transaction to the beneficiary account record."
+  },
+  {
+    "doc_id": "C18",
+    "text": "Foreign key transactions.payment_currency references currencies.currency_code for the debit-side currency."
+  },
+  {
+    "doc_id": "C19",
+    "text": "Foreign key transactions.receiving_currency references currencies.currency_code for the credit-side currency."
+  },
+  {
+    "doc_id": "C20",
+    "text": "Foreign key transactions.payment_format references payment_formats.format_code for the channel classification."
+  },
+  {
+    "doc_id": "C21",
+    "text": "Table banks stores bank_id, bank_name, country_code, swift_code, and is_correspondent for each institution appearing as a counterparty."
+  },
+  {
+    "doc_id": "C22",
+    "text": "Column banks.bank_id is the primary key uniquely identifying each financial institution."
+  },
+  {
+    "doc_id": "C23",
+    "text": "Column banks.country_code records the ISO country code of the institution's registered jurisdiction."
+  },
+  {
+    "doc_id": "C24",
+    "text": "Column banks.swift_code records the institution's SWIFT or BIC identifier used for international transfers."
+  },
+  {
+    "doc_id": "C25",
+    "text": "Column banks.is_correspondent is a boolean indicating whether the institution acts as a correspondent bank, which carries elevated AML scrutiny."
+  },
+  {
+    "doc_id": "C26",
+    "text": "Table accounts stores account_id, customer_id, bank_id, account_type, account_status, opened_date, and closed_date."
+  },
+  {
+    "doc_id": "C27",
+    "text": "Column accounts.account_id is the primary key uniquely identifying each account."
+  },
+  {
+    "doc_id": "C28",
+    "text": "Column accounts.account_type describes the product category, with values such as CURRENT, SAVINGS, CORPORATE, and NOSTRO."
+  },
+  {
+    "doc_id": "C29",
+    "text": "Column accounts.account_status records lifecycle state with values ACTIVE, DORMANT, CLOSED, and FROZEN."
+  },
+  {
+    "doc_id": "C30",
+    "text": "Foreign key accounts.customer_id references customers.customer_id, establishing account ownership."
+  },
+  {
+    "doc_id": "C31",
+    "text": "Foreign key accounts.bank_id references banks.bank_id, identifying the institution holding the account."
+  },
+  {
+    "doc_id": "C32",
+    "text": "Table customers stores customer_id, full_name, date_of_birth, national_id, kyc_status, risk_rating, onboarding_date, and pep_flag."
+  },
+  {
+    "doc_id": "C33",
+    "text": "Column customers.customer_id is the primary key uniquely identifying each customer."
+  },
+  {
+    "doc_id": "C34",
+    "text": "Column customers.kyc_status indicates whether know-your-customer verification is COMPLETE, PENDING, or EXPIRED."
+  },
+  {
+    "doc_id": "C35",
+    "text": "Column customers.risk_rating is a categorical AML risk classification with values LOW, MEDIUM, and HIGH."
+  },
+  {
+    "doc_id": "C36",
+    "text": "Column customers.pep_flag is a boolean indicating whether the customer is a politically exposed person requiring enhanced due diligence."
+  },
+  {
+    "doc_id": "C37",
+    "text": "Column customers.onboarding_date records when the customer relationship was established."
+  },
+  {
+    "doc_id": "C38",
+    "text": "Table aml_alerts stores alert_id, transaction_id, alert_type, alert_severity, review_status, raised_date, primary_reviewer_id, secondary_reviewer_id, and closed_date."
+  },
+  {
+    "doc_id": "C39",
+    "text": "Column aml_alerts.alert_id is the primary key uniquely identifying each compliance alert."
+  },
+  {
+    "doc_id": "C40",
+    "text": "Column aml_alerts.alert_severity classifies urgency with values LOW, MEDIUM, and HIGH."
+  },
+  {
+    "doc_id": "C41",
+    "text": "Column aml_alerts.review_status records progress with values OPEN, IN_REVIEW, ESCALATED, and CLOSED."
+  },
+  {
+    "doc_id": "C42",
+    "text": "Column aml_alerts.primary_reviewer_id records the employee who first reviewed the alert."
+  },
+  {
+    "doc_id": "C43",
+    "text": "Column aml_alerts.secondary_reviewer_id records the second, independent employee who countersigned the alert closure."
+  },
+  {
+    "doc_id": "C44",
+    "text": "Foreign key aml_alerts.transaction_id references transactions.transaction_id, linking each alert to its source transaction."
+  },
+  {
+    "doc_id": "C45",
+    "text": "Foreign key aml_alerts.primary_reviewer_id references employees.employee_id for the first reviewer."
+  },
+  {
+    "doc_id": "C46",
+    "text": "Foreign key aml_alerts.secondary_reviewer_id references employees.employee_id for the countersigning reviewer."
+  },
+  {
+    "doc_id": "C47",
+    "text": "Table employees stores employee_id, full_name, role, branch_id, approval_limit, and is_active."
+  },
+  {
+    "doc_id": "C48",
+    "text": "Column employees.role classifies duties with values ANALYST, COMPLIANCE_OFFICER, BRANCH_MANAGER, and AUDITOR."
+  },
+  {
+    "doc_id": "C49",
+    "text": "Column employees.approval_limit records the maximum monetary value the employee may authorise unaided."
+  },
+  {
+    "doc_id": "C50",
+    "text": "Foreign key employees.branch_id references branches.branch_id for the employee's assigned branch."
+  },
+  {
+    "doc_id": "C51",
+    "text": "Table branches stores branch_id, branch_name, region, and manager_employee_id."
+  },
+  {
+    "doc_id": "C52",
+    "text": "Foreign key branches.manager_employee_id references employees.employee_id for the branch manager."
+  },
+  {
+    "doc_id": "C53",
+    "text": "Table currencies stores currency_code, currency_name, and is_restricted for each supported currency."
+  },
+  {
+    "doc_id": "C54",
+    "text": "Column currencies.is_restricted is a boolean marking currencies subject to additional transfer controls."
+  },
+  {
+    "doc_id": "C55",
+    "text": "Table payment_formats stores format_code, format_name, and is_high_risk for each payment channel."
+  },
+  {
+    "doc_id": "C56",
+    "text": "Column payment_formats.is_high_risk marks channels that historically correlate with elevated laundering rates."
+  },
+  {
+    "doc_id": "C57",
+    "text": "Table sanctions_list stores entity_id, entity_name, list_source, and listed_date for sanctioned parties."
+  },
+  {
+    "doc_id": "C58",
+    "text": "Table kyc_records stores kyc_id, customer_id, verification_level, verified_date, expiry_date, and verifier_employee_id."
+  },
+  {
+    "doc_id": "C59",
+    "text": "Foreign key kyc_records.customer_id references customers.customer_id, linking verification records to the customer."
+  },
+  {
+    "doc_id": "C60",
+    "text": "Table currency_thresholds stores currency_code, reporting_threshold, and effective_date defining per-currency reporting limits."
+  },
+  {
+    "doc_id": "C61",
+    "text": "Business rule: a transaction where is_laundering equals 1 must generate a corresponding aml_alerts record for compliance review."
+  },
+  {
+    "doc_id": "C62",
+    "text": "Business rule: closing an aml_alerts record of HIGH severity requires two distinct reviewers recorded in primary_reviewer_id and secondary_reviewer_id."
+  },
+  {
+    "doc_id": "C63",
+    "text": "Business rule: transactions exceeding the currency-specific reporting_threshold in currency_thresholds must be reported to the regulator."
+  },
+  {
+    "doc_id": "C64",
+    "text": "Business rule: customers with pep_flag set to true require enhanced due diligence and annual kyc_records renewal."
+  },
+  {
+    "doc_id": "C65",
+    "text": "Business rule: all laundering-flagged transactions are reportable regardless of transaction value, with no minimum amount applied."
+  },
+  {
+    "doc_id": "C66",
+    "text": "Business rule: an employee may not act as both primary_reviewer_id and secondary_reviewer_id on the same aml_alerts record."
+  },
+  {
+    "doc_id": "C67",
+    "text": "Example: to find total amount paid per account, sum transactions.amount_paid grouped by transactions.account."
+  },
+  {
+    "doc_id": "C68",
+    "text": "Example: to find all laundering-flagged transactions, select from transactions where is_laundering equals 1."
+  },
+  {
+    "doc_id": "C69",
+    "text": "Example: to find cross-currency transactions, select from transactions where payment_currency differs from receiving_currency."
+  },
+  {
+    "doc_id": "C70",
+    "text": "Example: to find transaction volume between institution pairs, group transactions by from_bank and to_bank and count rows."
+  },
+  {
+    "doc_id": "C71",
+    "text": "Example: to find average received value per channel, group transactions by payment_format and average amount_received."
+  },
+  {
+    "doc_id": "C72",
+    "text": "Example: to find high-severity alerts awaiting closure, select from aml_alerts where alert_severity equals HIGH and review_status is not CLOSED."
+  },
+  {
+    "doc_id": "C73",
+    "text": "Example: to find high-risk customers, join customers to accounts on customer_id and filter risk_rating equals HIGH."
+  },
+  {
+    "doc_id": "C74",
+    "text": "Example: to find transactions involving correspondent banks, join transactions to banks on from_bank and filter is_correspondent true."
+  },
+  {
+    "doc_id": "C75",
+    "text": "Example: to find customers with expired verification, join customers to kyc_records on customer_id and filter expiry_date before today."
+  },
+  {
+    "doc_id": "C76",
+    "text": "Example: to find alerts reviewed by a specific employee, filter aml_alerts on primary_reviewer_id or secondary_reviewer_id."
+  }
+]

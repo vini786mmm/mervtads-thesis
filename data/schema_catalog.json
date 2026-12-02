@@ -1,0 +1,96 @@
+{
+  "transactions": [
+    "timestamp",
+    "from_bank",
+    "account",
+    "to_bank",
+    "account_1",
+    "amount_received",
+    "receiving_currency",
+    "amount_paid",
+    "payment_currency",
+    "payment_format",
+    "is_laundering",
+    "transaction_id"
+  ],
+  "banks": [
+    "bank_id",
+    "bank_name",
+    "country_code",
+    "swift_code",
+    "is_correspondent"
+  ],
+  "accounts": [
+    "account_id",
+    "customer_id",
+    "bank_id",
+    "account_type",
+    "account_status",
+    "opened_date",
+    "closed_date"
+  ],
+  "customers": [
+    "customer_id",
+    "full_name",
+    "date_of_birth",
+    "national_id",
+    "kyc_status",
+    "risk_rating",
+    "onboarding_date",
+    "pep_flag"
+  ],
+  "aml_alerts": [
+    "alert_id",
+    "transaction_id",
+    "alert_type",
+    "alert_severity",
+    "review_status",
+    "raised_date",
+    "primary_reviewer_id",
+    "secondary_reviewer_id",
+    "closed_date"
+  ],
+  "employees": [
+    "employee_id",
+    "full_name",
+    "role",
+    "branch_id",
+    "approval_limit",
+    "is_active"
+  ],
+  "branches": [
+    "branch_id",
+    "branch_name",
+    "region",
+    "manager_employee_id"
+  ],
+  "currencies": [
+    "currency_code",
+    "currency_name",
+    "is_restricted"
+  ],
+  "payment_formats": [
+    "format_code",
+    "format_name",
+    "is_high_risk"
+  ],
+  "sanctions_list": [
+    "entity_id",
+    "entity_name",
+    "list_source",
+    "listed_date"
+  ],
+  "kyc_records": [
+    "kyc_id",
+    "customer_id",
+    "verification_level",
+    "verified_date",
+    "expiry_date",
+    "verifier_employee_id"
+  ],
+  "currency_thresholds": [
+    "currency_code",
+    "reporting_threshold",
+    "effective_date"
+  ]
+}
