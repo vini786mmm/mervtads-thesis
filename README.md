@@ -9,17 +9,14 @@ Vinti Singh, MSc Machine Learning and Artificial Intelligence, Liverpool John Mo
 ```
 mervtads-thesis/
 ├── MERVTADS_Full_Evaluation_final.ipynb   # the complete pipeline and evaluation
-├── Literature_Review_37_Papers_Analysis.xlsx
 ├── requirements.txt
 ├── data/        # Custom Banking Knowledge Base (exported from the notebook)
-└── results/     # CSV files and figures reported in Chapters 4 and 5 (DistilBERT run)
+└── results/     # CSV files and figures reported in Chapters 4 and 5 (DistilBERT and TF-IDF runs)
 ```
 
 - `MERVTADS_Full_Evaluation_final.ipynb`: one notebook that builds the corpus (76 clean and
   7 poisoned documents), the FK graph and the four pipelines (no defence, TrustRAG-style
   clustering, Isolation Forest only, MERVTADS), and runs every experiment in the thesis.
-- `Literature_Review_37_Papers_Analysis.xlsx`: gap-analysis matrix and per-paper review of the
-  37 publications in Chapter 2.
 
 ### `data/`: Custom Banking Knowledge Base
 
